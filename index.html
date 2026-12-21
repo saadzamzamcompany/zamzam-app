@@ -2250,7 +2250,7 @@
 
             try {
                 let res = await Promise.race([
-                    fetch(WORKER_URL, { cache: 'no-store' }),
+                    fetch(WORKER_URL),
                     new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), FETCH_TIMEOUT_MS))
                 ]);
                 let data = await res.json();
