@@ -2230,7 +2230,13 @@
         let _fetchInFlight = false;
         const FETCH_TIMEOUT_MS = 6000;   // أقصى انتظار لكل طلب
 
+        // غلاف يضمن استمرار الدورة حتى لو حصل خطأ غير متوقع أثناء عرض السعر
         async function fetchGoldPrice() {
+            try { await _fetchGoldPriceInner(); }
+            catch (e) { console.error('fetchGoldPrice', e); }
+            finally { _fetchInFlight = false; startCountdown(); }
+        }
+        async function _fetchGoldPriceInner() {
             // إذا في طلب شغال لسا، ما نرسل طلب جديد فوقه - نمنع التراكم
             if (_fetchInFlight) { startCountdown(); return; }
             // الصفحة مخفية (تبويب خلفي/شاشة مقفلة): لا نستهلك طلبات الـ Worker
